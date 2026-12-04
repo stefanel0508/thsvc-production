@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang='vi'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'><title>Kiểm tra dữ liệu</title>
+<script src='../plotly.min.js'></script><style>
+:root{color-scheme:dark}
+body{margin:0;background:#0e1117;color:#e6e6e6;font-family:"Microsoft JhengHei","Segoe UI",Arial,sans-serif;font-size:15px}
+.top{position:sticky;top:0;z-index:10;background:#161a23;border-bottom:1px solid #333;padding:6px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.top .g{position:relative}
+.top .g>span{cursor:default;font-weight:bold;color:#ffb070;padding:4px 6px;display:inline-block}
+.top .g .menu{display:none;position:absolute;left:0;top:100%;background:#1e2330;border:1px solid #444;border-radius:8px;padding:6px;min-width:170px;z-index:20}
+.top .g:hover .menu{display:block}
+.top a{color:#e6e6e6;text-decoration:none;display:block;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.top a:hover{background:#2d3445}
+.top a.cur{background:#ff8a3d;color:#111;font-weight:bold}
+.top .lang{margin-left:auto;display:flex;gap:6px}
+.top .lang a{display:inline-block;border:1px solid #555}
+.wrap{max-width:1500px;margin:0 auto;padding:12px 22px 60px}
+.stamp{color:#9aa0a6;font-size:12px;margin:6px 0 10px}
+h1{font-size:28px;margin:10px 0}h2{font-size:22px}h3{font-size:19px;margin:8px 0}h4,h5{font-size:16px;margin:8px 0}
+.card{border:1px solid #3a3f4b;border-top:3px solid #ff8a3d;border-radius:12px;padding:10px 16px;margin:12px 0;background:#141820}
+.blk{margin:4px 0}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.col{flex:1 1 0;min-width:170px}
+.metric{border:1px solid #3a3f4b;border-radius:10px;padding:8px 12px;margin:4px 0;background:#1a1f2a}
+.mlabel{font-size:13px;color:#c9c9c9}.mlabel p{margin:0}
+.mval{font-size:26px;font-weight:bold;margin:2px 0}
+.mdelta{font-size:13px}
+.caption{color:#9aa0a6;font-size:13px}.caption p{margin:3px 0}
+.alert{border-radius:8px;padding:8px 12px;margin:6px 0}.alert p{margin:2px 0}
+.alert.info{background:#13294b;color:#cfe3ff}.alert.warning{background:#3d3410;color:#ffe9a8}
+.alert.error{background:#3e1a1a;color:#ffc9c9}.alert.success{background:#16331f;color:#c8f5d2}
+.chip{display:inline-block;background:#232a38;border:1px solid #3a4253;border-radius:14px;padding:2px 10px;margin:3px 6px 3px 0;font-size:12.5px;color:#c9d1e0}
+.tbl{overflow-x:auto;margin:6px 0}
+.tbl table{border-collapse:collapse;font-size:13px;min-width:50%}
+.tbl th{background:#232a38;position:sticky;top:0}
+.tbl th,.tbl td{border:1px solid #333a48;padding:4px 8px;text-align:right;white-space:nowrap}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.plot{width:100%;margin:6px 0}
+details.exp{border:1px solid #333a48;border-radius:8px;padding:4px 10px;margin:6px 0}
+details.exp summary{cursor:pointer;font-weight:bold}
+.tab{border-left:3px solid #4fc3f7;padding-left:10px;margin:10px 0}.tabh{font-weight:bold;color:#4fc3f7;margin:4px 0}
+.ifr{width:100%;border:0;border-radius:8px;background:#000}
+.bgc{background:#2d3445;border-radius:4px;padding:0 4px}
+code{background:#232a38;padding:1px 4px;border-radius:4px}
+a{color:#4fc3f7}
+</style></head><body>
+<div class='top'><div class='g'><span>📈 Tổng quan sản xuất ▾</span><div class='menu'><a class='' href='總覽.html'>📊 Tổng quan</a><a class='' href='加熱電力.html'>⚡ Điện gia nhiệt</a><a class='' href='動力電力.html'>⚙️ Điện động lực</a><a class='' href='重工率.html'>🔧 Tỷ lệ đếm sai</a><a class='' href='直軋率.html'>🔁 Tỷ lệ cán trực tiếp</a><a class='' href='稼動率.html'>⏱️ Tỷ lệ hoạt động</a><a class='' href='鋼筋瑕疵.html'>🔍 Lỗi thành phẩm thép thanh</a><a class='' href='品管判級.html'>🧪 Phân cấp QC</a><a class='' href='各尺寸分析.html'>📏 Phân tích theo quy cách</a><a class='' href='歷年紀錄.html'>🏅 Thành tích qua các năm</a></div></div><div class='g'><span>🔮 Dự báo ▾</span><div class='menu'><a class='' href='月底預估.html'>🔮 Dự báo cuối tháng</a></div></div><div class='g'><span>💰 Giá thành đơn vị ▾</span><div class='menu'><a class='' href='成本總覽.html'>💰 Tổng quan giá thành</a><a class='' href='各課成本.html'>🏭 Giá thành theo tổ</a><a class='' href='物料週期.html'>🔄 Chu kỳ lãnh vật tư</a><a class='' href='軋鋼電費.html'>💡 Xưởng cán 電費</a></div></div><div class='g'><span>🎬 Mô phỏng sản xuất ▾</span><div class='menu'><a class='' href='模擬動畫.html'>🎬 Mô phỏng 3D</a></div></div><div class='g'><span>✅ Kiểm tra ▾</span><div class='menu'><a class='cur' href='資料檢核.html'>🔍 Kiểm tra dữ liệu</a></div></div><div class='lang'><a class='' href='../zh/資料檢核.html'>中文</a><a class='cur' href='../vi/資料檢核.html'>Tiếng Việt</a></div></div>
+<div class='wrap'><div class='stamp'>Tạo lúc 04/12/2026 11:39 | Đây là bản chụp của trang web, bộ lọc giữ mặc định (ví dụ tháng mới nhất).</div><div class='blk'><h2>🔍 Kiểm tra dữ liệu</h2>
+</div><div class='blk'><div class='card'><h1>🔍 Kiểm tra dữ liệu</h1>
+<div class='caption'><p>Số liệu trên web đều tính từ Excel. Mỗi lần mở trang này sẽ tự động đối chiếu: kết quả web tính lại phải khớp với báo cáo gốc; chỗ đáng ngờ trong dữ liệu gốc cũng được liệt kê để người kiểm tra rồi sửa.</p></div>
+<h3>📁 Tình trạng cập nhật dữ liệu</h3>
+<div class='tbl'><table><thead><tr><th>Dữ liệu</th><th>Tháng mới nhất</th><th>Tệp</th><th>Lưu lần cuối</th><th>Cách đây</th></tr></thead><tbody><tr><td>Báo cáo tháng cán thép</td><td>tháng 12/2026</td><td>202612軋鋼月報.xlsm</td><td>12/04 10:38</td><td>1 giờ trước</td></tr><tr><td>So sánh cải tiến lò gia nhiệt (phôi ROLLING, nhật ký công việc)</td><td>tháng 12/2026</td><td>加熱器改善數據比較202612.xlsx</td><td>12/04 10:38</td><td>1 giờ trước</td></tr><tr><td>Biểu đồ xu hướng điện (mỗi 10 phút)</td><td>tháng 12/2026</td><td>202612電力趨勢圖.xlsx</td><td>12/04 10:38</td><td>1 giờ trước</td></tr><tr><td>Điện động lực (đồng hồ cán thép)</td><td>tháng 12/2026</td><td>202612動力電力.xlsm</td><td>12/04 10:38</td><td>1 giờ trước</td></tr><tr><td>Số liệu theo tuần</td><td>tháng 12/2026</td><td>202612各周數據.xlsx</td><td>12/04 10:38</td><td>1 giờ trước</td></tr><tr><td>Tỷ lệ đếm sai</td><td>tháng 12/2026</td><td>202612重工率.xlsx</td><td>12/04 10:38</td><td>1 giờ trước</td></tr><tr><td>Thống kê tỷ lệ cán trực tiếp</td><td>tháng 12/2026</td><td>202612直軋率統計.xlsx</td><td>12/04 10:38</td><td>1 giờ trước</td></tr><tr><td>Tỷ lệ cán nhẹ theo quy cách</td><td>tháng 12/2026</td><td>202612軋輕率.xlsx</td><td>12/04 10:38</td><td>1 giờ trước</td></tr><tr><td>Kế hoạch sản xuất</td><td>—</td><td>THSVC煉軋鋼排程.xlsx</td><td>12/03 14:05</td><td>22 giờ trước</td></tr><tr><td>Giá thành đơn vị</td><td>—</td><td>軋鋼單位成本分布.xlsx</td><td>12/03 14:05</td><td>22 giờ trước</td></tr></tbody></table></div>
+<div class='alert success'><p>Báo cáo tháng chốt đến 08:00 ngày 12/04 (ngày sản xuất cuối: 12/03)</p></div></div>
+<div class='card'><h3>🧮 Web tính lại vs bảng mục tiêu báo cáo tháng tháng 12/2026</h3>
+<div class='blk'><div class='row'><div class='col'><div class='metric'><div class='mlabel'><p>Số mục khớp</p></div><div class='mval'>8 / 8</div></div></div>
+<div class='col'><div class='caption'><p>Web dùng dữ liệu gốc của báo cáo tháng (lĩnh phôi, nhập kho thành phẩm, nhật ký công việc, số liệu trạm điện), tính lại theo công thức “Heating statistics” của bảng mục tiêu rồi so với số trên bảng. Điện đơn vị chênh trong 0,3, tấn chênh trong 0,5% được xem là khớp.</p></div></div></div></div>
+<div class='tbl'><table><thead><tr><th>Hạng mục</th><th>Bảng mục tiêu</th><th>Web tính lại</th><th>Chênh lệch</th><th>Kết quả</th></tr></thead><tbody><tr><td>Số tấn thành phẩm</td><td>2,144.20</td><td>2,144.20</td><td>+0.00</td><td>✅</td></tr><tr><td>Điện gia nhiệt (Tổng thể)</td><td>45.23</td><td>45.23</td><td>+0.00</td><td>✅</td></tr><tr><td>Điện gia nhiệt (phôi nóng)</td><td>31.93</td><td>31.93</td><td>+0.00</td><td>✅</td></tr><tr><td>Điện gia nhiệt (phôi nguội)</td><td>614.44</td><td>614.44</td><td>+0.00</td><td>✅</td></tr><tr><td>Tổng điện động lực</td><td>133.11</td><td>133.11</td><td>+0.00</td><td>✅</td></tr><tr><td>Điện động lực phôi nóng</td><td>98.97</td><td>98.97</td><td>+0.00</td><td>✅</td></tr><tr><td>Điện động lực phôi nguội</td><td>711.18</td><td>711.18</td><td>+0.00</td><td>✅</td></tr><tr><td>Điện động lực dừng máy</td><td>20.17</td><td>20.17</td><td>+0.00</td><td>✅</td></tr></tbody></table></div></div>
+<div class='card'><h3>🧱 ROLLING vs báo cáo tháng: số phôi mỗi ngày tháng 12/2026</h3>
+<div class='blk'><div class='row'><div class='col'><div class='metric'><div class='mlabel'><p>Số ngày so sánh</p></div><div class='mval'>3</div></div></div>
+<div class='col'><div class='metric'><div class='mlabel'><p>Khớp</p></div><div class='mval'>1</div></div></div>
+<div class='col'><div class='metric'><div class='mlabel'><p>Không khớp</p></div><div class='mval'>2</div></div></div></div></div>
+<div class='tbl'><table><thead><tr><th>Ngày sản xuất</th><th>ROLLING phôi nóng</th><th>Báo cáo tháng phôi nóng</th><th>ROLLING phôi nguội</th><th>Báo cáo tháng phôi nguội</th><th>Chênh lệch tổng số phôi</th><th>Kết quả</th></tr></thead><tbody><tr><td>12/01</td><td>315</td><td>344</td><td>2</td><td>2</td><td>-29</td><td>⚠️</td></tr><tr><td>12/02</td><td>299</td><td>303</td><td>19</td><td>21</td><td>-6</td><td>✅</td></tr><tr><td>12/03</td><td>356</td><td>371</td><td>11</td><td>34</td><td>-38</td><td>⚠️</td></tr></tbody></table></div>
+<div class='caption'><p>ROLLING tính theo giờ vào lò gia nhiệt, mốc 8 giờ sáng; báo cáo tháng là số phôi lĩnh dùng. Hai bên phân phôi nóng/nguội khác nhau (ROLLING theo nhiệt độ vào lò ≤ 600℃, báo cáo theo đánh dấu phôi nguội), nên so tổng số phôi: chênh trong 3 cây hoặc 2% mỗi ngày là khớp. Ngày không khớp hãy kiểm tra khoảng thời gian tải ROLLING có đủ không.</p></div></div>
+<div class='card'><h3>❄️ Kiểm tra đánh dấu phôi nguội trong nhật ký công việc tháng 12/2026</h3>
+<div class='alert success'><p>Không phát hiện đoạn đáng ngờ</p></div>
+<div class='caption'><p>Kiểm tra 方式: 工作 kỷ lục (tháng 報“3”) 裡 phôi nguội 欄 Trống, có 用 Điện gia nhiệt 段落, 先用 Mã lò 對 tháng 報“1” xem 是 phôi nóng còn 是 phôi nguội; chưa có Mã lò mới xem Kích thước (AB 欄為主), 並對照 後 có Sản xuất 段落 (tháng 初, dừng máy 後 còn chưa 開軋 段落 xem 下一段 Thực tế 軋), 都不是 phôi nóng mới 列出來. 確認後 ở tháng 報“3”那一列 phôi nguội 欄 (T 欄) 補上 c, phôi nóng, phôi nguội Đơn vị gia nhiệt 就會 dương 確.</p></div></div></div></div></body></html>

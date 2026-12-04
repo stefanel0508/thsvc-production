@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'><title>歷年紀錄</title>
+<script src='../plotly.min.js'></script><style>
+:root{color-scheme:dark}
+body{margin:0;background:#0e1117;color:#e6e6e6;font-family:"Microsoft JhengHei","Segoe UI",Arial,sans-serif;font-size:15px}
+.top{position:sticky;top:0;z-index:10;background:#161a23;border-bottom:1px solid #333;padding:6px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.top .g{position:relative}
+.top .g>span{cursor:default;font-weight:bold;color:#ffb070;padding:4px 6px;display:inline-block}
+.top .g .menu{display:none;position:absolute;left:0;top:100%;background:#1e2330;border:1px solid #444;border-radius:8px;padding:6px;min-width:170px;z-index:20}
+.top .g:hover .menu{display:block}
+.top a{color:#e6e6e6;text-decoration:none;display:block;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.top a:hover{background:#2d3445}
+.top a.cur{background:#ff8a3d;color:#111;font-weight:bold}
+.top .lang{margin-left:auto;display:flex;gap:6px}
+.top .lang a{display:inline-block;border:1px solid #555}
+.wrap{max-width:1500px;margin:0 auto;padding:12px 22px 60px}
+.stamp{color:#9aa0a6;font-size:12px;margin:6px 0 10px}
+h1{font-size:28px;margin:10px 0}h2{font-size:22px}h3{font-size:19px;margin:8px 0}h4,h5{font-size:16px;margin:8px 0}
+.card{border:1px solid #3a3f4b;border-top:3px solid #ff8a3d;border-radius:12px;padding:10px 16px;margin:12px 0;background:#141820}
+.blk{margin:4px 0}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.col{flex:1 1 0;min-width:170px}
+.metric{border:1px solid #3a3f4b;border-radius:10px;padding:8px 12px;margin:4px 0;background:#1a1f2a}
+.mlabel{font-size:13px;color:#c9c9c9}.mlabel p{margin:0}
+.mval{font-size:26px;font-weight:bold;margin:2px 0}
+.mdelta{font-size:13px}
+.caption{color:#9aa0a6;font-size:13px}.caption p{margin:3px 0}
+.alert{border-radius:8px;padding:8px 12px;margin:6px 0}.alert p{margin:2px 0}
+.alert.info{background:#13294b;color:#cfe3ff}.alert.warning{background:#3d3410;color:#ffe9a8}
+.alert.error{background:#3e1a1a;color:#ffc9c9}.alert.success{background:#16331f;color:#c8f5d2}
+.chip{display:inline-block;background:#232a38;border:1px solid #3a4253;border-radius:14px;padding:2px 10px;margin:3px 6px 3px 0;font-size:12.5px;color:#c9d1e0}
+.tbl{overflow-x:auto;margin:6px 0}
+.tbl table{border-collapse:collapse;font-size:13px;min-width:50%}
+.tbl th{background:#232a38;position:sticky;top:0}
+.tbl th,.tbl td{border:1px solid #333a48;padding:4px 8px;text-align:right;white-space:nowrap}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.plot{width:100%;margin:6px 0}
+details.exp{border:1px solid #333a48;border-radius:8px;padding:4px 10px;margin:6px 0}
+details.exp summary{cursor:pointer;font-weight:bold}
+.tab{border-left:3px solid #4fc3f7;padding-left:10px;margin:10px 0}.tabh{font-weight:bold;color:#4fc3f7;margin:4px 0}
+.ifr{width:100%;border:0;border-radius:8px;background:#000}
+.bgc{background:#2d3445;border-radius:4px;padding:0 4px}
+code{background:#232a38;padding:1px 4px;border-radius:4px}
+a{color:#4fc3f7}
+</style></head><body>
+<div class='top'><div class='g'><span>📈 生產總覽 ▾</span><div class='menu'><a class='' href='總覽.html'>📊 總覽</a><a class='' href='加熱電力.html'>⚡ 加熱電力</a><a class='' href='動力電力.html'>⚙️ 動力電力</a><a class='' href='重工率.html'>🔧 重工率</a><a class='' href='直軋率.html'>🔁 直軋率</a><a class='' href='稼動率.html'>⏱️ 稼動率</a><a class='' href='鋼筋瑕疵.html'>🔍 鋼筋瑕疵</a><a class='' href='品管判級.html'>🧪 品管判級</a><a class='' href='各尺寸分析.html'>📏 各尺寸分析</a><a class='cur' href='歷年紀錄.html'>🏅 歷年紀錄</a></div></div><div class='g'><span>🔮 預估 ▾</span><div class='menu'><a class='' href='月底預估.html'>🔮 月底預估</a></div></div><div class='g'><span>💰 單位成本 ▾</span><div class='menu'><a class='' href='成本總覽.html'>💰 成本總覽</a><a class='' href='各課成本.html'>🏭 各課成本</a><a class='' href='物料週期.html'>🔄 物料領用週期</a><a class='' href='軋鋼電費.html'>💡 軋鋼電費</a></div></div><div class='g'><span>🎬 生產模擬 ▾</span><div class='menu'><a class='' href='模擬動畫.html'>🎬 模擬動畫</a></div></div><div class='g'><span>✅ 檢核 ▾</span><div class='menu'><a class='' href='資料檢核.html'>🔍 資料檢核</a></div></div><div class='lang'><a class='cur' href='../zh/歷年紀錄.html'>中文</a><a class='' href='../vi/歷年紀錄.html'>Tiếng Việt</a></div></div>
+<div class='wrap'><div class='stamp'>產生時間 2026/12/04 11:39　｜　這是網站的快照，篩選條件為預設值（例如最新月份）；要切換條件請開網站版。</div><div class='blk'><div class='alert error'><p>找不到歷年各項指標檔案，請確認路徑：D:\工作用\越南資料\月報\歷年各項指標.xlsx</p></div></div></div></body></html>

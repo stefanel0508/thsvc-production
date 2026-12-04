@@ -1,6 +1,12 @@
 <!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'><title>資料檢核</title>
-<script src='../plotly.min.js'></script><style>
+<script src='../plotly.min.js'></script><style>.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px;border-bottom:1px solid #333;padding-bottom:6px}
+.tb{background:#1d2129;color:#cfd3da;border:1px solid #3a3f4a;border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+.tb.on{background:#ff8a3d;color:#111;border-color:#ff8a3d;font-weight:700}
+.mbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 12px;font-size:14px}
+.mbar a{padding:6px 12px;border-radius:8px;border:1px solid #3a3f4a;color:#cfd3da;text-decoration:none}
+.mbar a.on{background:#4fc3f7;color:#111;border-color:#4fc3f7;font-weight:700}
+
 :root{color-scheme:dark}
 body{margin:0;background:#0e1117;color:#e6e6e6;font-family:"Microsoft JhengHei","Segoe UI",Arial,sans-serif;font-size:15px}
 .top{position:sticky;top:0;z-index:10;background:#161a23;border-bottom:1px solid #333;padding:6px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
@@ -44,11 +50,11 @@ code{background:#232a38;padding:1px 4px;border-radius:4px}
 a{color:#4fc3f7}
 </style></head><body>
 <div class='top'><div class='g'><span>📈 生產總覽 ▾</span><div class='menu'><a class='' href='總覽.html'>📊 總覽</a><a class='' href='加熱電力.html'>⚡ 加熱電力</a><a class='' href='動力電力.html'>⚙️ 動力電力</a><a class='' href='重工率.html'>🔧 重工率</a><a class='' href='直軋率.html'>🔁 直軋率</a><a class='' href='稼動率.html'>⏱️ 稼動率</a><a class='' href='鋼筋瑕疵.html'>🔍 鋼筋瑕疵</a><a class='' href='品管判級.html'>🧪 品管判級</a><a class='' href='各尺寸分析.html'>📏 各尺寸分析</a><a class='' href='歷年紀錄.html'>🏅 歷年紀錄</a></div></div><div class='g'><span>🔮 預估 ▾</span><div class='menu'><a class='' href='月底預估.html'>🔮 月底預估</a></div></div><div class='g'><span>💰 單位成本 ▾</span><div class='menu'><a class='' href='成本總覽.html'>💰 成本總覽</a><a class='' href='各課成本.html'>🏭 各課成本</a><a class='' href='物料週期.html'>🔄 物料領用週期</a><a class='' href='軋鋼電費.html'>💡 軋鋼電費</a></div></div><div class='g'><span>🎬 生產模擬 ▾</span><div class='menu'><a class='' href='模擬動畫.html'>🎬 模擬動畫</a></div></div><div class='g'><span>✅ 檢核 ▾</span><div class='menu'><a class='cur' href='資料檢核.html'>🔍 資料檢核</a></div></div><div class='lang'><a class='cur' href='../zh/資料檢核.html'>中文</a><a class='' href='../vi/資料檢核.html'>Tiếng Việt</a></div></div>
-<div class='wrap'><div class='stamp'>產生時間 2026/12/04 14:14　｜　這是網站的快照，篩選條件為預設值（例如最新月份）；要切換條件請開網站版。</div><div class='blk'><h2>🔍 資料檢核</h2>
+<div class='wrap'><div class='stamp'>產生時間 2026/12/04 14:45　｜　這是網站的快照：有月份按鈕的頁面可以切換最近 3 個月，其他篩選條件為預設值。</div><div class='mbar'>📅 月份：<a href='資料檢核.html' class=on>2026 年 12 月</a><a href='資料檢核__202611.html'>2026 年 11 月</a><a href='資料檢核__202610.html'>2026 年 10 月</a></div><div class='blk'><h2>🔍 資料檢核</h2>
 </div><div class='blk'><div class='card'><h1>🔍 資料檢核</h1>
 <div class='caption'><p>網站的數字都是從 Excel 算出來的。這一頁每次開啟都會自動對帳：網站重算的結果要和原本報表一致，原始資料有可疑的地方也會列出來，由人判斷後再修正。</p></div>
 <h3>📁 資料更新狀態</h3>
-<div class='tbl'><table><thead><tr><th>資料</th><th>最新月份</th><th>檔案</th><th>最後存檔</th><th>距今</th></tr></thead><tbody><tr><td>軋鋼月報</td><td>2026 年 12 月</td><td>202612軋鋼月報.xlsm</td><td>12/04 10:32</td><td>4 小時前</td></tr><tr><td>加熱器改善數據比較（ROLLING 鋼胚、工作紀錄）</td><td>2026 年 12 月</td><td>加熱器改善數據比較202612.xlsx</td><td>12/04 10:35</td><td>4 小時前</td></tr><tr><td>電力趨勢圖（每 10 分鐘用電）</td><td>2026 年 12 月</td><td>202612電力趨勢圖.xlsx</td><td>12/04 10:33</td><td>4 小時前</td></tr><tr><td>動力電力（軋鋼電錶）</td><td>2026 年 12 月</td><td>202612動力電力.xlsm</td><td>12/04 10:33</td><td>4 小時前</td></tr><tr><td>各周數據</td><td>2026 年 12 月</td><td>202612各周數據.xlsx</td><td>12/04 13:09</td><td>1 小時前</td></tr><tr><td>重工率</td><td>2026 年 12 月</td><td>202612重工率.xlsx</td><td>12/04 10:35</td><td>4 小時前</td></tr><tr><td>直軋率統計</td><td>2026 年 12 月</td><td>202612直軋率統計.xlsx</td><td>12/04 13:13</td><td>1 小時前</td></tr><tr><td>各尺寸軋輕率</td><td>2026 年 12 月</td><td>202612軋輕率.xlsx</td><td>12/04 10:35</td><td>4 小時前</td></tr><tr><td>生管排程</td><td>—</td><td>THSVC煉軋鋼排程.xlsx</td><td>12/04 13:08</td><td>1 小時前</td></tr><tr><td>單位成本</td><td>—</td><td>軋鋼單位成本分布.xlsx</td><td>11/05 15:26</td><td>29 天前</td></tr></tbody></table></div>
+<div class='tbl'><table><thead><tr><th>資料</th><th>最新月份</th><th>檔案</th><th>最後存檔</th><th>距今</th></tr></thead><tbody><tr><td>軋鋼月報</td><td>2026 年 12 月</td><td>202612軋鋼月報.xlsm</td><td>12/04 10:38</td><td>4 小時前</td></tr><tr><td>加熱器改善數據比較（ROLLING 鋼胚、工作紀錄）</td><td>2026 年 12 月</td><td>加熱器改善數據比較202612.xlsx</td><td>12/04 10:38</td><td>4 小時前</td></tr><tr><td>電力趨勢圖（每 10 分鐘用電）</td><td>2026 年 12 月</td><td>202612電力趨勢圖.xlsx</td><td>12/04 10:38</td><td>4 小時前</td></tr><tr><td>動力電力（軋鋼電錶）</td><td>2026 年 12 月</td><td>202612動力電力.xlsm</td><td>12/04 10:38</td><td>4 小時前</td></tr><tr><td>各周數據</td><td>2026 年 12 月</td><td>202612各周數據.xlsx</td><td>12/04 14:01</td><td>1 小時前</td></tr><tr><td>重工率</td><td>2026 年 12 月</td><td>202612重工率.xlsx</td><td>12/04 10:38</td><td>4 小時前</td></tr><tr><td>直軋率統計</td><td>2026 年 12 月</td><td>202612直軋率統計.xlsx</td><td>12/04 14:01</td><td>1 小時前</td></tr><tr><td>各尺寸軋輕率</td><td>2026 年 12 月</td><td>202612軋輕率.xlsx</td><td>12/04 10:38</td><td>4 小時前</td></tr><tr><td>生管排程</td><td>—</td><td>THSVC煉軋鋼排程.xlsx</td><td>12/04 14:01</td><td>1 小時前</td></tr><tr><td>單位成本</td><td>—</td><td>軋鋼單位成本分布.xlsx</td><td>12/03 14:05</td><td>25 小時前</td></tr></tbody></table></div>
 <div class='alert success'><p>軋鋼月報結算到 12/04 08:00（最後有生產的是 12/03）</p></div></div>
 <div class='card'><h3>🧮 網站重算 vs 月報目標看板　2026 年 12 月</h3>
 <div class='blk'><div class='row'><div class='col'><div class='metric'><div class='mlabel'><p>一致項目</p></div><div class='mval'>8 / 8</div></div></div>
@@ -62,4 +68,14 @@ a{color:#4fc3f7}
 <div class='caption'><p>ROLLING 依進加熱器時間、早上 8 點為界算到生產日；月報是鋼胚領用的支數。兩邊的冷熱胚分法不同（ROLLING 用入爐溫度 ≤ 600℃，月報用冷胚標記），所以用總支數判斷：每天差 3 支以內或 2% 以內算一致。不一致的日子請確認 ROLLING 下載的時間區間是否完整。</p></div></div>
 <div class='card'><h3>❄️ 工作紀錄冷胚標記檢查　2026 年 12 月</h3>
 <div class='alert success'><p>沒有發現可疑的段落</p></div>
-<div class='caption'><p>檢查方式：工作紀錄（月報「3」）裡冷胚欄空白、有用加熱電的段落，先用爐號對月報「1」看是熱胚還是冷胚；沒有爐號才看尺寸（AB 欄為主），並對照前後有生產的段落（月初、停機後還沒開軋的段落看下一段實際軋的），都不是熱胚才列出來。確認後在月報「3」那一列的冷胚欄（T 欄）補上 c，熱胚、冷胚的單位加熱就會正確。</p></div></div></div></div></body></html>
+<div class='caption'><p>檢查方式：工作紀錄（月報「3」）裡冷胚欄空白、有用加熱電的段落，先用爐號對月報「1」看是熱胚還是冷胚；沒有爐號才看尺寸（AB 欄為主），並對照前後有生產的段落（月初、停機後還沒開軋的段落看下一段實際軋的），都不是熱胚才列出來。確認後在月報「3」那一列的冷胚欄（T 欄）補上 c，熱胚、冷胚的單位加熱就會正確。</p></div></div></div></div><script>{
+document.addEventListener("click", e => {
+  const b = e.target.closest(".tb"); if (!b) return;
+  const g = b.dataset.g, i = b.dataset.i;
+  document.querySelectorAll(`.tb[data-g="${g}"]`).forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(`.tp[data-g="${g}"]`).forEach(p => {
+    p.hidden = p.dataset.i !== i;
+    if (!p.hidden && window.Plotly) p.querySelectorAll(".js-plotly-plot").forEach(el => { try { Plotly.Plots.resize(el) } catch (err) {} });
+  });
+});
+}</script></body></html>

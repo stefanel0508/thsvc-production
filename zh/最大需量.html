@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'><title>最大需量</title>
+<script src='../plotly.min.js'></script><style>.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px;border-bottom:1px solid #333;padding-bottom:6px}
+.tb{background:#1d2129;color:#cfd3da;border:1px solid #3a3f4a;border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+.tb.on{background:#ff8a3d;color:#111;border-color:#ff8a3d;font-weight:700}
+.mbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 12px;font-size:14px}
+.mbar a{padding:6px 12px;border-radius:8px;border:1px solid #3a3f4a;color:#cfd3da;text-decoration:none}
+.mbar a.on{background:#4fc3f7;color:#111;border-color:#4fc3f7;font-weight:700}
+
+:root{color-scheme:dark}
+body{margin:0;background:#0e1117;color:#e6e6e6;font-family:"Microsoft JhengHei","Segoe UI",Arial,sans-serif;font-size:15px}
+.top{position:sticky;top:0;z-index:10;background:#161a23;border-bottom:1px solid #333;padding:6px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.top .g{position:relative}
+.top .g>span{cursor:default;font-weight:bold;color:#ffb070;padding:4px 6px;display:inline-block}
+.top .g .menu{display:none;position:absolute;left:0;top:100%;background:#1e2330;border:1px solid #444;border-radius:8px;padding:6px;min-width:170px;z-index:20}
+.top .g:hover .menu{display:block}
+.top a{color:#e6e6e6;text-decoration:none;display:block;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.top a:hover{background:#2d3445}
+.top a.cur{background:#ff8a3d;color:#111;font-weight:bold}
+.top .lang{margin-left:auto;display:flex;gap:6px}
+.top .lang a{display:inline-block;border:1px solid #555}
+.wrap{max-width:1500px;margin:0 auto;padding:12px 22px 60px}
+.stamp{color:#9aa0a6;font-size:12px;margin:6px 0 10px}
+h1{font-size:28px;margin:10px 0}h2{font-size:22px}h3{font-size:19px;margin:8px 0}h4,h5{font-size:16px;margin:8px 0}
+.card{border:1px solid #3a3f4b;border-top:3px solid #ff8a3d;border-radius:12px;padding:10px 16px;margin:12px 0;background:#141820}
+.blk{margin:4px 0}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.col{flex:1 1 0;min-width:170px}
+.metric{border:1px solid #3a3f4b;border-radius:10px;padding:8px 12px;margin:4px 0;background:#1a1f2a}
+.mlabel{font-size:13px;color:#c9c9c9}.mlabel p{margin:0}
+.mval{font-size:26px;font-weight:bold;margin:2px 0}
+.mdelta{font-size:13px}
+.caption{color:#9aa0a6;font-size:13px}.caption p{margin:3px 0}
+.alert{border-radius:8px;padding:8px 12px;margin:6px 0}.alert p{margin:2px 0}
+.alert.info{background:#13294b;color:#cfe3ff}.alert.warning{background:#3d3410;color:#ffe9a8}
+.alert.error{background:#3e1a1a;color:#ffc9c9}.alert.success{background:#16331f;color:#c8f5d2}
+.chip{display:inline-block;background:#232a38;border:1px solid #3a4253;border-radius:14px;padding:2px 10px;margin:3px 6px 3px 0;font-size:12.5px;color:#c9d1e0}
+.tbl{overflow-x:auto;margin:6px 0}
+.tbl table{border-collapse:collapse;font-size:13px;min-width:50%}
+.tbl th{background:#232a38;position:sticky;top:0}
+.tbl th,.tbl td{border:1px solid #333a48;padding:4px 8px;text-align:right;white-space:nowrap}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.plot{width:100%;margin:6px 0}
+details.exp{border:1px solid #333a48;border-radius:8px;padding:4px 10px;margin:6px 0}
+details.exp summary{cursor:pointer;font-weight:bold}
+.tab{border-left:3px solid #4fc3f7;padding-left:10px;margin:10px 0}.tabh{font-weight:bold;color:#4fc3f7;margin:4px 0}
+.ifr{width:100%;border:0;border-radius:8px;background:#000}
+.bgc{background:#2d3445;border-radius:4px;padding:0 4px}
+/* 深藍配色（和網站 style.py 的 NAVY 一致）＋卡片狀態色條＋立體直條 */
+body{background:#0a111e}
+.top{background:#0d1626;border-bottom-color:#1e2b40}
+.top .g .menu{background:#131e31;border-color:#22314a}
+.card{background:#121c2d;border-color:#22314a}
+.metric{background:#172338;border-color:#26364f;border-left:4px solid #3a4a63}
+.metric:has(.mdelta.good){border-left-color:#2ecc71}.metric:has(.mdelta.bad){border-left-color:#ef5350}
+.plot{background:#111a2b;border:1px solid #1f2d44;border-radius:10px}
+details.exp{background:#131e31;border-color:#22314a}
+.tbl th{background:#1a2740}.tbl th,.tbl td{border-color:#26364f}
+.v2-card,.v2-s{background:#172338 !important;border-color:#26364f !important;border-left:4px solid #3a4a63 !important}
+.v2-card:has(.v2-pill.ok){border-left-color:#2ecc71 !important}
+.v2-card:has(.v2-pill.bad),.v2-card:has(.v2-val.bad),.v2-s:has(.v2-val.bad){border-left-color:#ef5350 !important}
+.plot .barlayer .point path{filter:url(#bar3d)}
+/* B. 頂部選單＋狀態列 */
+.top{margin:8px 12px 0;border:1px solid #22314a;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.top .brand{font-weight:800;color:#ffb547;padding:4px 12px 4px 0;margin-right:4px;border-right:1px solid #22314a;white-space:nowrap}
+.top .g>span{color:#e6edf7}
+.stamp{background:#0f1a2c;border:1px solid #22314a;border-radius:10px;padding:6px 14px;margin:4px 0 12px;font-size:12.5px;color:#b8c4d8}
+/* D. 字小一點、排得更密（重點數字維持大） */
+body{font-size:14px}
+h1{font-size:25px}h2{font-size:19px}h3{font-size:16.5px}
+.card{padding:8px 14px;margin:10px 0}
+.metric{padding:6px 10px}
+.mlabel{font-size:12px}.mval{font-size:25px}.mdelta{font-size:12px}
+.caption{font-size:12px}
+.tbl table{font-size:12.5px}.tbl th,.tbl td{padding:3px 7px}
+/* E. 尺寸黃色小標籤 */
+.sz,.bgc.orange{display:inline-block;background:#f5c518;color:#111;font-weight:800;border-radius:4px;padding:0 6px;font-size:.85em;line-height:1.45;margin:0 2px}
+code{background:#232a38;padding:1px 4px;border-radius:4px}
+a{color:#4fc3f7}
+</style></head><body>
+<div class='top'><span class='brand'>THSVC 軋鋼</span><div class='g'><span>📈 生產總覽 ▾</span><div class='menu'><a class='' href='總覽.html'>📊 總覽</a><a class='' href='加熱電力.html'>⚡ 加熱電力</a><a class='' href='動力電力.html'>⚙️ 動力電力</a><a class='cur' href='最大需量.html'>📈 最大需量</a><a class='' href='重工率.html'>🔧 重工率</a><a class='' href='直軋率.html'>🔁 直軋率</a><a class='' href='稼動率.html'>⏱️ 稼動率</a><a class='' href='鋼筋瑕疵.html'>🔍 鋼筋瑕疵</a><a class='' href='品管判級.html'>🧪 品管判級</a><a class='' href='各尺寸分析.html'>📏 各尺寸分析</a><a class='' href='歷年紀錄.html'>🏅 歷年紀錄</a></div></div><div class='g'><span>🔮 預估 ▾</span><div class='menu'><a class='' href='月底預估.html'>🔮 月底預估</a></div></div><div class='g'><span>💰 單位成本 ▾</span><div class='menu'><a class='' href='成本總覽.html'>💰 成本總覽</a><a class='' href='各課成本.html'>🏭 各課成本</a><a class='' href='物料週期.html'>🔄 物料領用週期</a><a class='' href='軋鋼電費.html'>💡 軋鋼電費</a></div></div><div class='g'><span>🎬 生產模擬 ▾</span><div class='menu'><a class='' href='模擬動畫.html'>🎬 模擬動畫</a></div></div><div class='g'><span>✅ 檢核 ▾</span><div class='menu'><a class='' href='資料檢核.html'>🔍 資料檢核</a></div></div><div class='lang'><a class='cur' href='../zh/最大需量.html'>中文</a><a class='' href='../vi/最大需量.html'>Tiếng Việt</a></div></div>
+<div class='wrap'><div class='stamp'>產生時間 2026/12/16 10:56　｜　這是網站的快照：有月份按鈕的頁面可以切換最近 3 個月，其他篩選條件為預設值。</div><div class='blk'><div class='alert error'>list.index(x): x not in list</div></div></div> <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"> <defs> <filter id="bar3d" x="-20%" y="-20%" width="150%" height="150%" color-interpolation-filters="sRGB"> <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="blur"/> <feDiffuseLighting in="blur" surfaceScale="5" diffuseConstant="1.25" lighting-color="#ffffff" result="diff"> <feDistantLight azimuth="225" elevation="50"/> </feDiffuseLighting> <feComposite in="diff" in2="SourceAlpha" operator="in" result="diffIn"/> <feBlend in="SourceGraphic" in2="diffIn" mode="multiply" result="shaded"/> <feSpecularLighting in="blur" surfaceScale="5" specularConstant="0.8" specularExponent="20" lighting-color="#ffffff" result="spec"> <feDistantLight azimuth="225" elevation="40"/> </feSpecularLighting> <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/> <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="0.6" k4="0" result="lit"/> <feDropShadow in="lit" dx="3" dy="5" stdDeviation="3" flood-color="#000000" flood-opacity="0.55"/> </filter> </defs> </svg> <script>{
+document.addEventListener("click", e => {
+  const b = e.target.closest(".tb"); if (!b) return;
+  const g = b.dataset.g, i = b.dataset.i;
+  document.querySelectorAll(`.tb[data-g="${g}"]`).forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(`.tp[data-g="${g}"]`).forEach(p => {
+    p.hidden = p.dataset.i !== i;
+    if (!p.hidden && window.Plotly) p.querySelectorAll(".js-plotly-plot").forEach(el => { try { Plotly.Plots.resize(el) } catch (err) {} });
+  });
+});
+}</script></body></html>

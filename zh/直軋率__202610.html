@@ -47,24 +47,24 @@ details.exp summary{cursor:pointer;font-weight:bold}
 .ifr{width:100%;border:0;border-radius:8px;background:#000}
 .bgc{background:#2d3445;border-radius:4px;padding:0 4px}
 /* 深藍配色（和網站 style.py 的 NAVY 一致）＋卡片狀態色條＋立體直條 */
-body{background:#06121c}
-.top{background:#081a27;border-bottom-color:#12364a}
-.top .g .menu{background:#0b2030;border-color:#12364a}
-.card{background:#0a1d2b;border-color:#12364a}
-.metric{background:#0c2233;border-color:#164056;border-left:4px solid #1d5a73}
+body{background:#0a111e}
+.top{background:#0d1626;border-bottom-color:#1e2b40}
+.top .g .menu{background:#131e31;border-color:#22314a}
+.card{background:#121c2d;border-color:#22314a}
+.metric{background:#172338;border-color:#26364f;border-left:4px solid #3a4a63}
 .metric:has(.mdelta.good){border-left-color:#2ecc71}.metric:has(.mdelta.bad){border-left-color:#ef5350}
-.plot{background:#0a1d2b;border:1px solid #12364a;border-radius:10px}
-details.exp{background:#0b2030;border-color:#12364a}
-.tbl th{background:#0e2a3d}.tbl th,.tbl td{border-color:#164056}
-.v2-card,.v2-s{background:#0c2233 !important;border-color:#164056 !important;border-left:4px solid #1d5a73 !important}
+.plot{background:#111a2b;border:1px solid #1f2d44;border-radius:10px}
+details.exp{background:#131e31;border-color:#22314a}
+.tbl th{background:#1a2740}.tbl th,.tbl td{border-color:#26364f}
+.v2-card,.v2-s{background:#172338 !important;border-color:#26364f !important;border-left:4px solid #3a4a63 !important}
 .v2-card:has(.v2-pill.ok){border-left-color:#2ecc71 !important}
 .v2-card:has(.v2-pill.bad),.v2-card:has(.v2-val.bad),.v2-s:has(.v2-val.bad){border-left-color:#ef5350 !important}
 .plot .barlayer .point path{filter:url(#bar3d)}
 /* B. 頂部選單＋狀態列 */
-.top{margin:8px 12px 0;border:1px solid #12364a;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-.top .brand{font-weight:800;color:#ffb547;padding:4px 12px 4px 0;margin-right:4px;border-right:1px solid #12364a;white-space:nowrap}
+.top{margin:8px 12px 0;border:1px solid #22314a;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.top .brand{font-weight:800;color:#ffb547;padding:4px 12px 4px 0;margin-right:4px;border-right:1px solid #22314a;white-space:nowrap}
 .top .g>span{color:#e6edf7}
-.stamp{background:#081a27;border:1px solid #12364a;border-radius:10px;padding:6px 14px;margin:4px 0 12px;font-size:12.5px;color:#b8c4d8}
+.stamp{background:#0f1a2c;border:1px solid #22314a;border-radius:10px;padding:6px 14px;margin:4px 0 12px;font-size:12.5px;color:#b8c4d8}
 /* D. 字小一點、排得更密（重點數字維持大） */
 body{font-size:14px}
 h1{font-size:25px}h2{font-size:19px}h3{font-size:16.5px}
@@ -73,16 +73,13 @@ h1{font-size:25px}h2{font-size:19px}h3{font-size:16.5px}
 .mlabel{font-size:12px}.mval{font-size:25px}.mdelta{font-size:12px}
 .caption{font-size:12px}
 .tbl table{font-size:12.5px}.tbl th,.tbl td{padding:3px 7px}
-/* 風格 A：數字卡青綠大字、淡藍標題 */
-.metric{background:#0a1d2b;border-color:#12364a}.mlabel{color:#8fd3e8}.mval{color:#3ee6c9}
-.v2-val:not(.bad){color:#3ee6c9}.v2-lab{color:#8fd3e8}
 /* E. 尺寸黃色小標籤 */
 .sz,.bgc.orange{display:inline-block;background:#f5c518;color:#111;font-weight:800;border-radius:4px;padding:0 6px;font-size:.85em;line-height:1.45;margin:0 2px}
 code{background:#232a38;padding:1px 4px;border-radius:4px}
 a{color:#4fc3f7}
 </style></head><body>
 <div class='top'><span class='brand'>THSVC 軋鋼</span><div class='g'><span>📈 生產總覽 ▾</span><div class='menu'><a class='' href='總覽.html'>📊 總覽</a><a class='' href='加熱電力.html'>⚡ 加熱電力</a><a class='' href='動力電力.html'>⚙️ 動力電力</a><a class='' href='最大需量.html'>📈 最大需量</a><a class='' href='重工率.html'>🔧 重工率</a><a class='cur' href='直軋率.html'>🔁 直軋率</a><a class='' href='稼動率.html'>⏱️ 稼動率</a><a class='' href='鋼筋瑕疵.html'>🔍 鋼筋瑕疵</a><a class='' href='品管判級.html'>🧪 品管判級</a><a class='' href='各尺寸分析.html'>📏 各尺寸分析</a><a class='' href='歷年紀錄.html'>🏅 歷年紀錄</a></div></div><div class='g'><span>🔮 預估 ▾</span><div class='menu'><a class='' href='月底預估.html'>🔮 月底預估</a></div></div><div class='g'><span>💰 單位成本 ▾</span><div class='menu'><a class='' href='成本總覽.html'>💰 成本總覽</a><a class='' href='各課成本.html'>🏭 各課成本</a><a class='' href='物料週期.html'>🔄 物料領用週期</a><a class='' href='軋鋼電費.html'>💡 軋鋼電費</a></div></div><div class='g'><span>🎬 生產模擬 ▾</span><div class='menu'><a class='' href='模擬動畫.html'>🎬 模擬動畫</a></div></div><div class='g'><span>✅ 檢核 ▾</span><div class='menu'><a class='' href='資料檢核.html'>🔍 資料檢核</a></div></div><div class='lang'><a class='cur' href='../zh/直軋率.html'>中文</a><a class='' href='../vi/直軋率.html'>Tiếng Việt</a></div></div>
-<div class='wrap'><div class='stamp'>產生時間 2026/12/16 16:21　｜　這是網站的快照：有月份按鈕的頁面可以切換最近 3 個月，其他篩選條件為預設值。</div><div class='mbar'>📅 月份：<a href='直軋率.html'>2026 年 12 月</a><a href='直軋率__202611.html'>2026 年 11 月</a><a href='直軋率__202610.html' class=on>2026 年 10 月</a></div><div class='blk'><h2>🔁 直軋率</h2>
+<div class='wrap'><div class='stamp'>產生時間 2026/12/17 10:27　｜　這是網站的快照：有月份按鈕的頁面可以切換最近 3 個月，其他篩選條件為預設值。</div><div class='mbar'>📅 月份：<a href='直軋率.html'>2026 年 12 月</a><a href='直軋率__202611.html'>2026 年 11 月</a><a href='直軋率__202610.html' class=on>2026 年 10 月</a></div><div class='blk'><h2>🔁 直軋率</h2>
 
 
 
@@ -98,8 +95,8 @@ a{color:#4fc3f7}
 .v2-aside-h{font-size:.78rem;letter-spacing:1.5px;opacity:.6;margin:2px 0 -4px}
 .v2-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:6px}
 .v2-yt{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums;margin-top:4px}
-.v2-yt th,.v2-yt td{border:1px solid #164056;padding:6px 9px;vertical-align:middle;line-height:1.35}
-.v2-yt thead th{background:#0e2a3d;color:#c9d4e5;font-size:.82rem;font-weight:700;text-align:left}
+.v2-yt th,.v2-yt td{border:1px solid #2a3a55;padding:6px 9px;vertical-align:middle;line-height:1.35}
+.v2-yt thead th{background:#1a2740;color:#c9d4e5;font-size:.82rem;font-weight:700;text-align:left}
 .v2-yt thead th.r{text-align:right}
 .v2-yt tbody th{text-align:left;font-weight:600;color:#e6edf7;white-space:nowrap;background:rgba(26,39,64,.45)}
 .v2-yt td.v{text-align:right;font-weight:800;font-size:1.05rem;color:#ffffff;white-space:nowrap}
